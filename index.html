@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Floor −100</title>
+<meta name="claude:search" content="Floor −100 is a scroll-driven interactive story set in a lift. You leave work late, and the lift goes down through a hundred illustrated floors, each a lost evening: an archive, a flooded car park, a forest, a whale. Ride automatically or scroll, change lifts, or pick a floor from the directory. Eerie, warm, cinematic, drawn in code, with sound.">
+<meta name="description" content="A lift that goes down as you scroll. An interactive short story.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f0e">
+</head>
+<body>
+<main id="ride">
+  <div id="stage">
+    <canvas id="view" role="img" aria-label="The view from inside a lift"></canvas>
+    <div id="shade" aria-hidden="true"></div>
+    <div id="caption"><p id="place"></p><p id="line"></p></div>
+
+    <section id="intro">
+      <h1>Floor −100</h1>
+      <p>You are done with work. You are tired. You only want the ground floor.</p>
+      <div class="row">
+        <button id="enter" class="main" type="button">Ride with sound</button>
+        <button id="resume" type="button" hidden></button>
+      </div>
+      <p class="small">Or scroll at your own pace. The ride takes about thirteen minutes.</p>
+    </section>
+
+    <section id="outro">
+      <h2>Good night</h2>
+      <p id="stats"></p>
+      <div class="row"><button id="again" class="main" type="button">Ride again</button></div>
+    </section>
+
+    <div id="bar">
+      <button id="auto" type="button" aria-pressed="false">Ride for me</button>
+      <button id="mute" type="button" aria-pressed="false">Sound off</button>
+      <button id="open" type="button" aria-expanded="false" aria-controls="directory">Floors</button>
+    </div>
+    <aside id="directory" hidden data-lenis-prevent aria-label="All floors"></aside>
+  </div>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

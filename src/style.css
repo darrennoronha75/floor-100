@@ -1,0 +1,72 @@
+:root { --ink: #f3efe4; --lamp: #ff5a36; --steel: #8f9a96; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: #0a0f0e; color-scheme: dark; overscroll-behavior: contain; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; color: var(--ink); font: 500 20px/1.35 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+
+#stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#shade {
+  position: absolute; inset: auto 0 0; height: 45%; opacity: 0; pointer-events: none;
+  background: linear-gradient(transparent, rgb(0 0 0 / .78));
+}
+
+h1, h2 { margin: 0; font-weight: 600; line-height: .95; letter-spacing: -.01em; }
+h1 { font-size: clamp(64px, 13vw, 168px); }
+h2 { font-size: clamp(48px, 8vw, 104px); }
+
+#intro, #outro {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 18px; padding: 24px 24px 84px; text-align: center;
+  background: radial-gradient(farthest-side, rgb(4 6 10 / .74), rgb(4 6 10 / .46) 55%, transparent);
+}
+#outro { visibility: hidden; opacity: 0; }
+#intro p, #outro p { margin: 0; max-width: 34ch; font-size: clamp(21px, 2.2vw, 27px); text-wrap: balance; }
+#intro .small { font-size: 18px; color: #cfd2cc; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.row button { min-height: 52px; padding: 10px 26px; border: 2px solid rgb(243 239 228 / .5); border-radius: 4px; background: none; font-weight: 600; font-size: 21px; }
+.row .main { border-color: var(--lamp); background: var(--lamp); color: #1b0702; }
+.row button:hover { border-color: var(--ink); }
+
+#caption {
+  position: absolute; left: clamp(20px, 5vw, 80px); right: 20px; bottom: clamp(74px, 11vh, 110px);
+  max-width: 900px; opacity: 0; pointer-events: none; text-shadow: 0 2px 20px rgb(0 0 0 / .85);
+}
+#caption p { margin: 0; }
+#place { font-size: 20px; color: #ffb39c; margin-bottom: 6px !important; }
+#line { max-width: 27ch; font-size: clamp(28px, 3.7vw, 50px); line-height: 1.08; text-wrap: balance; }
+
+#bar { position: absolute; left: clamp(8px, 4.2vw, 68px); right: clamp(8px, 4.2vw, 68px); bottom: 12px; display: flex; gap: 6px; }
+#bar button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 4px; background: rgb(6 8 10 / .5); font-size: 18px; }
+#bar button:hover, #bar [aria-pressed=true] { background: rgb(6 8 10 / .85); color: #ffb39c; }
+#open { margin-left: auto; }
+
+#directory {
+  position: absolute; right: 0; top: 0; bottom: 0; width: min(400px, 100%); overflow-y: auto; overscroll-behavior: contain;
+  padding: 16px 18px 40px; background: rgb(9 13 15 / .97);
+}
+#directory header { position: sticky; top: -16px; display: flex; justify-content: space-between; align-items: center; padding: 10px 0; margin-top: -10px; background: rgb(9 13 15); }
+#directory header h2 { font-size: 34px; }
+#directory header button { min-height: 44px; padding: 0 14px; border: 1px solid #56605e; border-radius: 4px; background: none; }
+#directory h3 { margin: 20px 0 6px; font-weight: 600; font-size: 21px; color: #ffb39c; }
+#directory .floor { display: grid; grid-template-columns: 56px minmax(0, 1fr); width: 100%; min-height: 44px; align-items: center; padding: 0 6px; border: 0; border-radius: 3px; background: none; text-align: left; font-size: 19px; }
+#directory .floor:hover { background: #1c2629; }
+#directory .floor[aria-current] { background: var(--lamp); color: #1b0702; }
+
+/* Short frames, such as the player on a portfolio page */
+@media (max-height: 520px) {
+  #intro, #outro { gap: 10px; padding: 12px 16px 64px; }
+  h1 { font-size: 58px; }
+  h2 { font-size: 46px; }
+  #intro p, #outro p { font-size: 19px; }
+  #intro .small { display: none; }
+  .row { gap: 8px; }
+  .row button { min-height: 44px; padding: 6px 16px; font-size: 18px; }
+  #caption { bottom: 62px; }
+  #place { font-size: 16px; margin-bottom: 2px !important; }
+  #line { font-size: 25px; }
+}
